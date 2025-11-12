@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Create New Group{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Create New Group</h2>
+    <form method="POST" action="{{ url_for('create_group') }}">
+        <div class="form-group">
+            <label for="name">Group Name</label>
+            <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="location_address">Designated Location (Address)</label>
+            <input type="text" name="location_address" placeholder="e.g., 123 Main St, Anytown, USA">
+        </div>
+        <div class="form-group-inline">
+            <div class="form-group">
+                <label for="location_lat">Latitude</label>
+                <input type="number" step="any" name="location_lat" required placeholder="e.g., 40.7128">
+            </div>
+            <div class="form-group">
+                <label for="location_lon">Longitude</label>
+                <input type="number" step="any" name="location_lon" required placeholder="e.g., -74.0060">
+            </div>
+        </div>
+        <div class="form-group-inline">
+            <div class="form-group">
+                <label for="radius">Radius to Roam (meters)</label>
+                <input type="number" name="radius" required placeholder="e.g., 500">
+            </div>
+            <div class="form-group">
+                <label for="warning_radius">Warning Radius (meters)</label>
+                <input type="number" name="warning_radius" required placeholder="e.g., 400">
+            </div>
+        </div>
+        
+        {% if current_user.role == 'Super Admin' %}
+        <div class="form-group">
+            <label for="owner_admin_id">Assign Owner Admin</label>
+            <select name="owner_admin_id" required>
+                {% for admin in admins %}
+                <option value="{{ admin.id }}">{{ admin.name }} ({{ admin.email }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="employee_ids">Add Employees to this Group (Optional)</label>
+            <select name="employee_ids" multiple class="multi-select">
+                {% for emp in available_employees %}
+                <option value="{{ emp.id }}">{{ emp.name }} ({{ emp.emp_id }})</option>
+                {% endfor %}
+            </select>
+            <small>Hold Ctrl (or Cmd on Mac) to select multiple employees.</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Create Group</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

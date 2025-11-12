@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Activate Your Account{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Welcome, {{ user.name }}!</h1>
+    <p>Set a password to activate your account.</p>
+    <form method="POST">
+        <div class="form-group">
+            <label for="password">New Password</label>
+            <input type="password" name="password" required>
+            <small class="password-rules">Must be 8+ chars with uppercase, lowercase, number, and special character.</small>
+        </div>
+        <button type="submit" class="btn">Activate Account</button>
+    </form>
+</div>
+{% endblock %}

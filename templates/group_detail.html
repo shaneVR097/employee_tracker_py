@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Group Details{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="header">
+        <h2>Group: {{ group.name }}</h2>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <div class="management-section">
+        <h3>Edit Group Information</h3>
+        <form method="POST" action="{{ url_for('edit_group', group_id=group.id) }}">
+            <div class="form-group">
+                <label>Group Name</label>
+                <input type="text" name="name" value="{{ group.name }}" required>
+            </div>
+            <div class="form-group">
+                <label>Location Address</label>
+                <input type="text" name="location_address" value="{{ group.location_address or '' }}">
+            </div>
+            <div class="form-group-inline">
+                <div class="form-group"><label>Latitude</label><input type="number" step="any" name="location_lat" value="{{ group.location_lat }}" required></div>
+                <div class="form-group"><label>Longitude</label><input type="number" step="any" name="location_lon" value="{{ group.location_lon }}" required></div>
+            </div>
+            <div class="form-group-inline">
+                <div class="form-group"><label>Radius (m)</label><input type="number" name="radius" value="{{ group.radius }}" required></div>
+                <div class="form-group"><label>Warning Radius (m)</label><input type="number" name="warning_radius" value="{{ group.warning_radius }}" required></div>
+            </div>
+            {% if current_user.role == 'Super Admin' %}
+            <div class="form-group">
+                <label for="owner_admin_id">Assign Owner Admin</label>
+                <select name="owner_admin_id" required>
+                    {% for admin in admins %}
+                    <option value="{{ admin.id }}" {% if admin.id == group.owner_admin_id %}selected{% endif %}>{{ admin.name }} ({{ admin.email }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+            <button type="submit" class="btn">Save Changes</button>
+        </form>
+    </div>
+
+    <div class="management-section">
+        <h3>Manage Members ({{ group.members|length }})</h3>
+        <div class="user-list">
+            {% for member in group.members %}
+            <div class="user-item">
+                <div class="user-details">
+                    <strong>{{ member.name }}</strong>
+                    <small>{{ member.email }} | ID: {{ member.emp_id }}</small>
+                </div>
+                <div class="user-actions">
+                    <form method="POST" action="{{ url_for('manage_group_members', group_id=group.id) }}" class="inline-form">
+                        <input type="hidden" name="action" value="transfer">
+                        <input type="hidden" name="employee_id_to_transfer" value="{{ member.id }}">
+                        <select name="target_group_id" onchange="this.form.submit()">
+                            <option>Transfer to...</option>
+                            {% for g in all_groups %}
+                            <option value="{{ g.id }}">{{ g.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                    <form method="POST" action="{{ url_for('manage_group_members', group_id=group.id) }}" class="inline-form">
+                        <input type="hidden" name="action" value="remove">
+                        <input type="hidden" name="employee_id_to_remove" value="{{ member.id }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <p>No employees are assigned to this group.</p>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="management-section">
+        <h3>Add Employees to Group</h3>
+        <form method="POST" action="{{ url_for('manage_group_members', group_id=group.id) }}">
+            <input type="hidden" name="action" value="add">
+            <div class="form-group">
+                <label>Select available employees</label>
+                <select name="employee_ids_to_add" multiple class="multi-select">
+                    {% for emp in available_employees %}
+                    <option value="{{ emp.id }}">{{ emp.name }} ({{ emp.emp_id }})</option>
+                    {% endfor %}
+                </select>
+                <small>Hold Ctrl (or Cmd on Mac) to select multiple.</small>
+            </div>
+            <button type="submit" class="btn">Add Selected</button>
+        </form>
+    </div>
+
+    <div class="management-section danger-zone">
+        <h3>Delete Group</h3>
+        <p>This will unassign all members from this group. This action cannot be undone.</p>
+        <form method="POST" action="{{ url_for('delete_group', group_id=group.id) }}" onsubmit="return confirm('Are you sure you want to permanently delete this group?');">
+            <button type="submit" class="btn btn-danger">Delete This Group</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

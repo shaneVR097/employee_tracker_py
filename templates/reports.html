@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Alerts Report{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="header">
+        <h2>Alerts Report</h2>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <form method="GET" action="{{ url_for('reports') }}" class="filter-form">
+        <div class="form-group">
+            <label>Filter by Employee</label>
+            <select name="user_id"><option value="">All Employees</option>{% for u in users %}<option value="{{ u.id }}" {% if u.id == selected_user %}selected{% endif %}>{{ u.name }}</option>{% endfor %}</select>
+        </div>
+        <div class="form-group">
+            <label>Filter by Group</label>
+            <select name="group_id"><option value="">All Groups</option>{% for g in groups %}<option value="{{ g.id }}" {% if g.id == selected_group %}selected{% endif %}>{{ g.name }}</option>{% endfor %}</select>
+        </div>
+        <div class="form-group-inline">
+            <div class="form-group"><label>Start Date</label><input type="date" name="start_date" value="{{ start_date or '' }}"></div>
+            <div class="form-group"><label>End Date</label><input type="date" name="end_date" value="{{ end_date or '' }}"></div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn">Apply Filters</button>
+            <a href="{{ url_for('export_reports', user_id=selected_user, group_id=selected_group, start_date=start_date, end_date=end_date) }}" class="btn">Export as CSV</a>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Filtered Results</h3>
+    <table class="report-table">
+        <thead><tr><th>Timestamp</th><th>Employee</th><th>Group</th><th>Alert Type</th><th>Location</th></tr></thead>
+        <tbody>
+            {% for alert in alerts %}
+            <tr class="alert-row-{{ alert.alert_type.lower() }}">
+                <td>{{ alert.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ alert.user.name }}</td>
+                <td>{{ alert.user.group.name if alert.user.group else 'N/A' }}</td>
+                <td>{{ alert.alert_type }}</td>
+                <td>{{ alert.lat|round(4) }}, {{ alert.lon|round(4) }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">No alerts found for the selected criteria.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

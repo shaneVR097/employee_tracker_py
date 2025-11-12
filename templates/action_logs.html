@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Action Logs{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="header">
+        <h2>System Action Logs</h2>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+    <table class="report-table">
+        <thead><tr><th>Timestamp (UTC)</th><th>User</th><th>Action</th></tr></thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                <td>{{ log.user.name }} ({{ log.user.email }})</td>
+                <td>{{ log.action }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">No actions have been logged yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

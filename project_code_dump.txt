@@ -1,0 +1,1630 @@
+﻿=== FILE: E:\iema codes\employee_tracker_py\static\style.css ===
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 0; }
+.alert-banner { background-color: #e74c3c; color: white; text-align: center; padding: 10px; font-weight: bold; position: sticky; top: 0; z-index: 1000; }
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.card { background-color: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); padding: 20px; margin-bottom: 20px; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.header-nav { display: flex; gap: 10px; }
+h1, h2, h3, h4 { color: #2c3e50; margin-top: 0; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background-color: white; }
+.btn { background-color: #3498db; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 1em; }
+.btn:hover { background-color: #2980b9; }
+.btn-secondary { background-color: #7f8c8d; } .btn-secondary:hover { background-color: #6c7a7b; }
+.btn-warning { background-color: #f39c12; } .btn-warning:hover { background-color: #e67e22; }
+.btn-danger { background-color: #e74c3c; } .btn-danger:hover { background-color: #c0392b; }
+.btn-sm { padding: 5px 10px; font-size: 0.8em; }
+.alert { padding: 15px; margin-bottom: 20px; border-radius: 4px; color: white; text-align: center; }
+.alert-success { background-color: #2ecc71; } .alert-danger { background-color: #e74c3c; } .alert-info { background-color: #3498db; } .alert-warning { background-color: #f1c40f; }
+.password-rules { display: block; font-size: 0.8em; color: #7f8c8d; margin-top: 5px; }
+.user-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.user-form button { grid-column: 1 / -1; }
+.user-list { margin-top: 20px; }
+.user-item { display: flex; align-items: center; gap: 15px; padding: 10px; border-bottom: 1px solid #eee; }
+.user-item:last-child { border-bottom: none; }
+.user-details { display: flex; flex-direction: column; flex-grow: 1; }
+.user-details strong { font-size: 1.1em; }
+.user-details small { color: #7f8c8d; }
+.user-actions { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; }
+.status-icon { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.status-icon.online { background-color: #2ecc71; }
+.status-icon.offline { background-color: #95a5a6; }
+.status-icon.inactive { background-color: #f39c12; }
+.readonly-input { background-color: #f0f0f0; cursor: not-allowed; }
+.form-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.search-form { display: flex; gap: 10px; margin-bottom: 20px; }
+.search-form input { flex-grow: 1; }
+.form-divider { border: none; border-top: 1px solid #eee; margin: 25px 0; }
+.tab-container { width: 100%; }
+.tab-nav { overflow: hidden; border-bottom: 2px solid #ccc; margin-bottom: 20px; }
+.tab-nav button { background-color: inherit; float: left; border: none; outline: none; cursor: pointer; padding: 14px 16px; transition: 0.3s; font-size: 1em; color: #555; }
+.tab-nav button:hover { background-color: #ddd; }
+.tab-nav button.active { background-color: #fff; border-bottom: 2px solid #3498db; color: #2c3e50; font-weight: bold; }
+.tab-content { display: none; padding: 6px 0; }
+.group-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.group-card { border: 1px solid #eee; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.group-card h3 { margin-top: 0; }
+.group-card p { font-size: 0.9em; color: #555; margin: 5px 0; }
+.form-group-inline { display: flex; gap: 20px; }
+.form-group-inline .form-group { flex: 1; }
+.multi-select { min-height: 120px; }
+.management-section { border-top: 2px solid #f0f0f0; padding-top: 20px; margin-top: 30px; }
+.danger-zone { border-top: 2px solid #e74c3c; }
+.alert-list { max-height: 400px; overflow-y: auto; }
+.alert-card { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-radius: 5px; margin-bottom: 8px; border-left: 5px solid; }
+.alert-card small { color: #555; }
+.alert-warning { border-color: #f39c12; background-color: #fdf5e6; }
+.alert-breach { border-color: #e74c3c; background-color: #fbeae5; }
+.alert-safereturn { border-color: #2ecc71; background-color: #eafaf1; }
+.user-item.flagged { background-color: #fbeae5; border-left: 4px solid #e74c3c; }
+.flag-label { color: #e74c3c; font-weight: bold; font-size: 0.8em; margin-left: 5px; }
+.filter-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; align-items: end; margin-bottom: 20px; }
+.report-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.report-table th, .report-table td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+.report-table th { background-color: #f9f9f9; }
+.alert-row-warning { background-color: #fdf5e6; } .alert-row-breach { background-color: #fbeae5; } .alert-row-safereturn { background-color: #eafaf1; }
+.inline-form { display: inline-block; margin: 0; }
+.summary-card-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-bottom: 20px; }
+.summary-card { background-color: #fff; padding: 20px; border-radius: 8px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.summary-card h4 { margin: 0 0 10px 0; color: #7f8c8d; font-size: 0.9em; text-transform: uppercase; }
+.summary-card p { margin: 0; font-size: 2.2em; font-weight: bold; color: #2c3e50; }
+.summary-card.alert p { color: #e74c3c; }
+.simulation-status { margin-top: 15px; font-weight: bold; }
+.simulation-status.active { color: #2ecc71; }
+.simulation-status.inactive { color: #e74c3c; }
+#admin-map { height: 600px; width: 100%; border-radius: 8px; }
+.custom-div-icon { display: flex; justify-content: center; align-items: center; position: relative; }
+.marker-pin { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; position: absolute; transform: rotate(-45deg); border: 2px solid #fff; box-shadow: 0 0 5px rgba(0,0,0,0.5); }
+.marker-pin.flash-alert { animation: pulse 1s infinite; }
+.marker-label { position: relative; color: white; font-size: 14px; font-weight: bold; text-shadow: 1px 1px 2px black; }
+.leaflet-popup-content-wrapper { border-radius: 5px; }
+@keyframes pulse { 0% { box-shadow: 0 0 5px rgba(231, 76, 60, 0.7); } 50% { box-shadow: 0 0 20px 10px rgba(231, 76, 60, 0); } 100% { box-shadow: 0 0 5px rgba(231, 76, 60, 0.7); } }
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\action_logs.html ===
+{% extends "base.html" %}
+{% block title %}Action Logs{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="header">
+        <h2>System Action Logs</h2>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+    <table class="report-table">
+        <thead><tr><th>Timestamp (UTC)</th><th>User</th><th>Action</th></tr></thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                <td>{{ log.user.name }} ({{ log.user.email }})</td>
+                <td>{{ log.action }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">No actions have been logged yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\activate.html ===
+{% extends "base.html" %}
+{% block title %}Activate Your Account{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Welcome, {{ user.name }}!</h1>
+    <p>Set a password to activate your account.</p>
+    <form method="POST">
+        <div class="form-group">
+            <label for="password">New Password</label>
+            <input type="password" name="password" required>
+            <small class="password-rules">Must be 8+ chars with uppercase, lowercase, number, and special character.</small>
+        </div>
+        <button type="submit" class="btn">Activate Account</button>
+    </form>
+</div>
+{% endblock %}
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\base.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Employee Tracker{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\create_group.html ===
+{% extends "base.html" %}
+{% block title %}Create New Group{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Create New Group</h2>
+    <form method="POST" action="{{ url_for('create_group') }}">
+        <div class="form-group">
+            <label for="name">Group Name</label>
+            <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="location_address">Designated Location (Address)</label>
+            <input type="text" name="location_address" placeholder="e.g., 123 Main St, Anytown, USA">
+        </div>
+        <div class="form-group-inline">
+            <div class="form-group">
+                <label for="location_lat">Latitude</label>
+                <input type="number" step="any" name="location_lat" required placeholder="e.g., 40.7128">
+            </div>
+            <div class="form-group">
+                <label for="location_lon">Longitude</label>
+                <input type="number" step="any" name="location_lon" required placeholder="e.g., -74.0060">
+            </div>
+        </div>
+        <div class="form-group-inline">
+            <div class="form-group">
+                <label for="radius">Radius to Roam (meters)</label>
+                <input type="number" name="radius" required placeholder="e.g., 500">
+            </div>
+            <div class="form-group">
+                <label for="warning_radius">Warning Radius (meters)</label>
+                <input type="number" name="warning_radius" required placeholder="e.g., 400">
+            </div>
+        </div>
+        
+        {% if current_user.role == 'Super Admin' %}
+        <div class="form-group">
+            <label for="owner_admin_id">Assign Owner Admin</label>
+            <select name="owner_admin_id" required>
+                {% for admin in admins %}
+                <option value="{{ admin.id }}">{{ admin.name }} ({{ admin.email }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="employee_ids">Add Employees to this Group (Optional)</label>
+            <select name="employee_ids" multiple class="multi-select">
+                {% for emp in available_employees %}
+                <option value="{{ emp.id }}">{{ emp.name }} ({{ emp.emp_id }})</option>
+                {% endfor %}
+            </select>
+            <small>Hold Ctrl (or Cmd on Mac) to select multiple employees.</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Create Group</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\dashboard.html ===
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block head_extra %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{% endblock %}
+{% block content %}
+<div id="live-alert-banner" class="alert-banner" style="display: none;"></div>
+
+<div class="header">
+    <h1>{{ current_user.role }} Dashboard</h1>
+    <div class="header-nav">
+        <a href="{{ url_for('profile') }}" class="btn btn-secondary">My Profile</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+    </div>
+</div>
+
+<div class="summary-card-container">
+    <div class="summary-card"><h4>Total Employees</h4><p>{{ summary.total_employees }}</p></div>
+    <div class="summary-card"><h4>Active Employees</h4><p>{{ summary.active_employees }}</p></div>
+    <div class="summary-card"><h4>Total Groups</h4><p>{{ summary.total_groups }}</p></div>
+    <div class="summary-card alert"><h4>Active Alerts</h4><p>{{ summary.active_alerts }}</p></div>
+</div>
+
+<div class="tab-container">
+    <div class="tab-nav">
+        <button class="tab-link active" onclick="openTab(event, 'LiveMap')">Live Map</button>
+        <button class="tab-link" onclick="openTab(event, 'Users')">Manage Users</button>
+        <button class="tab-link" onclick="openTab(event, 'Groups')">Manage Groups</button>
+        <button class="tab-link" onclick="openTab(event, 'Reports')">Reports</button>
+        {% if current_user.role == 'Super Admin' %}<button class="tab-link" onclick="openTab(event, 'Logs')">Action Logs</button>{% endif %}
+    </div>
+
+    <div id="LiveMap" class="tab-content" style="display: block;">
+        {% if current_user.role == 'Super Admin' %}
+        <div class="card">
+            <h2>Live Simulation Controls</h2>
+            <p>This will start a mock movement simulation for the first available employee in a group centered on <strong>Sector V, Kolkata</strong>. Make sure you have at least one employee assigned to a group with this location.</p>
+            <div class="form-actions">
+                <form method="POST" action="{{ url_for('start_simulation') }}" class="inline-form">
+                    <button type="submit" class="btn">Start Simulation</button>
+                </form>
+                <form method="POST" action="{{ url_for('stop_simulation') }}" class="inline-form">
+                    <button type="submit" class="btn btn-danger">Stop Simulation</button>
+                </form>
+            </div>
+             {% if simulation_active %}
+                <p class="simulation-status active">Simulation is currently RUNNING.</p>
+             {% else %}
+                <p class="simulation-status inactive">Simulation is STOPPED.</p>
+             {% endif %}
+        </div>
+        {% endif %}
+        <div class="card"><h2>Employee Live Locations</h2><div id="admin-map"></div></div>
+        <div class="card"><h2>Live Alerts Panel</h2><div id="alerts-panel" class="alert-list"><p>No new alerts.</p></div></div>
+    </div>
+
+    <div id="Users" class="tab-content">
+        <div class="card">
+            <h2>Create New {{ 'Admin' if current_user.role == 'Super Admin' else 'Employee' }}</h2>
+            <form method="POST" action="{{ url_for('create_user') }}" class="user-form">
+                <input type="text" name="name" placeholder="{{ 'Admin' if current_user.role == 'Super Admin' else 'Employee' }} Name" required><input type="email" name="email" placeholder="Email" required><input type="text" name="phone" placeholder="Phone"><input type="text" name="department" placeholder="Department">
+                {% if current_user.role == 'Admin' %}<input type="text" name="emp_id" placeholder="Employee ID" required>{% endif %}
+                <button type="submit" class="btn">Create User</button>
+            </form>
+        </div>
+        <div class="card">
+            <div class="header">
+                <h2>Manage {{ 'Admins & Employees' if current_user.role == 'Super Admin' else 'Employees' }}</h2>
+                <a href="{{ url_for('export_users') }}" class="btn btn-secondary">Export as CSV</a>
+            </div>
+            <form method="GET" action="{{ url_for('dashboard') }}" class="search-form"><input type="text" name="search" placeholder="Search by name..." value="{{ search_term or '' }}"><button type="submit" class="btn">Search</button></form>
+            <div class="user-list">
+                {% for user in managed_users %}
+                <div class="user-item {% if user.is_flagged %}flagged{% endif %}" id="user-{{ user.id }}">
+                    <div class="user-status"><span class="status-icon {{ 'inactive' if user.status == 'Inactive' else 'offline' }}" title="{{ 'Account Inactive' if user.status == 'Inactive' else 'Offline' }}"></span></div>
+                    <div class="user-details">
+                        <strong>{{ user.name }} {% if user.is_flagged %}<span class="flag-label">(FLAGGED)</span>{% endif %}</strong>
+                        {% if user.role == 'Admin' %}
+                        <small>{{ user.email }} | Manages: {{ user.owned_groups|length }} Groups, {{ user.managed_employee_count }} Employees</small>
+                        {% else %}
+                        <small>{{ user.email }} | Group: {{ user.group.name if user.group else 'N/A' }} | Tracking: {{ 'Enabled' if user.tracking_enabled else 'Disabled' }}</small>
+                        {% endif %}
+                    </div>
+                    <div class="user-actions">
+                        {% if user.role == 'Employee' %}
+                        <form method="POST" action="{{ url_for('toggle_tracking', user_id=user.id) }}" class="inline-form"><button type="submit" class="btn btn-sm btn-secondary">{{ 'Disable' if user.tracking_enabled else 'Enable' }} Track</button></form>
+                        <form method="POST" action="{{ url_for('flag_user', user_id=user.id) }}" class="inline-form"><button type="submit" class="btn btn-sm btn-warning">{{ 'Unflag' if user.is_flagged else 'Flag' }}</button></form>
+                        {% endif %}
+                        <a href="{{ url_for('edit_user', user_id=user.id) }}" class="btn btn-sm">Edit</a>
+                        <form method="POST" action="{{ url_for('delete_user', user_id=user.id) }}" class="inline-form" onsubmit="return confirm('Are you sure you want to delete this user?');"><button type="submit" class="btn btn-sm btn-danger">Delete</button></form>
+                    </div>
+                </div>
+                {% else %}<p>No users found.</p>{% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div id="Groups" class="tab-content">
+         <div class="card">
+            <div class="header"><h2>All Groups</h2><a href="{{ url_for('create_group') }}" class="btn">Create New Group</a></div>
+            <div class="group-grid">
+                {% for group in managed_groups %}
+                <div class="group-card"><h3>{{ group.name }}</h3><p><strong>Members:</strong> {{ group.members|length }}</p><p><strong>Owner:</strong> {{ group.owner.name }}</p><a href="{{ url_for('group_detail', group_id=group.id) }}" class="btn btn-sm">View Details</a></div>
+                {% else %}<p>No groups created yet.</p>{% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div id="Reports" class="tab-content">
+        <div class="card"><h2>View Reports</h2><p>Go to the <a href="{{ url_for('reports') }}">full Reports page</a> to filter and export alert data.</p></div>
+    </div>
+
+    <div id="Logs" class="tab-content">
+        <div class="card"><h2>View Action Logs</h2><p>Go to the <a href="{{ url_for('action_logs') }}">full Action Logs page</a> to monitor system activity.</p></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; }
+        tablinks = document.getElementsByClassName("tab-link");
+        for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+        if (tabName === 'LiveMap' && !adminMap) { initAdminMap(); }
+    }
+    
+    let adminMap, employeeMarkers = {}, employeeCircles = {};
+    const statusColors = { 'inside': 'green', 'warning': 'orange', 'outside': 'red', 'ungrouped': 'blue' };
+    
+    function initAdminMap() {
+        adminMap = L.map('admin-map').setView([22.5726, 88.4339], 14); // Sector V, Kolkata
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(adminMap);
+        updateMapMarkers();
+        setInterval(updateMapMarkers, 5000); // Poll faster for live feel
+    }
+
+    function updateMapMarkers() {
+        fetch("{{ url_for('api_get_locations') }}").then(response => response.json()).then(locations => {
+            locations.forEach(emp => {
+                const popupContent = `<b>${emp.name}</b><br>Status: ${emp.status}<br>Updated: ${emp.timestamp}`;
+                const iconColor = statusColors[emp.status] || 'grey';
+                const markerIcon = L.divIcon({ className: 'custom-div-icon', html: `<div style='background-color:${iconColor};' class='marker-pin'></div><span class='marker-label'>${emp.name.charAt(0)}</span>`, iconSize: [30, 42], iconAnchor: [15, 42] });
+                
+                if (employeeMarkers[emp.user_id]) {
+                    employeeMarkers[emp.user_id].setLatLng([emp.lat, emp.lon]).setIcon(markerIcon).setPopupContent(popupContent);
+                } else {
+                    employeeMarkers[emp.user_id] = L.marker([emp.lat, emp.lon], { icon: markerIcon }).addTo(adminMap).bindPopup(popupContent);
+                }
+
+                if (emp.group_info) {
+                    const center = [emp.group_info.lat, emp.group_info.lon];
+                    if (employeeCircles[emp.user_id]) {
+                        employeeCircles[emp.user_id].warning.setLatLng(center).setRadius(emp.group_info.warning_radius);
+                        employeeCircles[emp.user_id].breach.setLatLng(center).setRadius(emp.group_info.radius);
+                    } else {
+                        const warningCircle = L.circle(center, { radius: emp.group_info.warning_radius, color: 'green', fillOpacity: 0.1 });
+                        const breachCircle = L.circle(center, { radius: emp.group_info.radius, color: 'red', fillOpacity: 0.1 });
+                        employeeCircles[emp.user_id] = { warning: warningCircle, breach: breachCircle };
+                        L.layerGroup([warningCircle, breachCircle]).addTo(adminMap);
+                    }
+                }
+            });
+        });
+    }
+
+    function flashMarker(userId) {
+        const marker = employeeMarkers[userId];
+        if (marker && marker.getElement()) {
+            const icon = marker.getElement().querySelector('.marker-pin');
+            if (icon) {
+                icon.classList.add('flash-alert');
+                setTimeout(() => icon.classList.remove('flash-alert'), 3000);
+            }
+        }
+    }
+
+    function fetchNewAlerts() {
+        fetch("{{ url_for('api_get_new_alerts') }}").then(response => response.json()).then(alerts => {
+            const alertsPanel = document.getElementById('alerts-panel');
+            const alertBanner = document.getElementById('live-alert-banner');
+            if (alerts.length > 0) {
+                alertsPanel.innerHTML = '';
+                let newBreach = false;
+                alerts.forEach(alert => {
+                    const user = Object.values(employeeMarkers).find(m => m.options.icon.options.html.includes(alert.user_name.charAt(0)));
+                    if (alert.type !== 'SafeReturn' && !document.querySelector(`.alert-card[data-id='${alert.id}']`)) {
+                        newBreach = true;
+                        alertBanner.textContent = `ALERT: ${alert.user_name} - ${alert.type} at ${alert.timestamp}`;
+                        if (user) flashMarker(user._leaflet_id);
+                    }
+                    const alertCard = document.createElement('div');
+                    alertCard.className = `alert-card alert-${alert.type.toLowerCase()}`;
+                    alertCard.dataset.id = alert.id;
+                    alertCard.innerHTML = `<strong>${alert.type}</strong> - ${alert.user_name}<small>${alert.timestamp}</small><button class="btn btn-sm" onclick="acknowledgeAlert(${alert.id}, this)">Dismiss</button>`;
+                    alertsPanel.appendChild(alertCard);
+                });
+                if (newBreach) alertBanner.style.display = 'block';
+            } else {
+                alertsPanel.innerHTML = '<p>No new alerts.</p>';
+                alertBanner.style.display = 'none';
+            }
+        });
+    }
+
+    function acknowledgeAlert(alertId, element) {
+        fetch(`/api/alert/${alertId}/acknowledge`, { method: 'POST' }).then(response => { if(response.ok) element.parentElement.remove(); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelector('.tab-link').click();
+        fetchNewAlerts();
+        setInterval(fetchNewAlerts, 7000);
+    });
+</script>
+{% endblock %}
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\edit_user.html ===
+{% extends "base.html" %}
+{% block title %}Edit User{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Edit User: {{ user.name }}</h2>
+    <form method="POST" action="{{ url_for('edit_user', user_id=user.id) }}">
+        <div class="form-group"><label>Name (Cannot be changed)</label><input type="text" value="{{ user.name }}" readonly class="readonly-input"></div>
+        {% if user.role == 'Employee' %}<div class="form-group"><label>Employee ID (Cannot be changed)</label><input type="text" value="{{ user.emp_id }}" readonly class="readonly-input"></div>{% endif %}
+        <div class="form-group"><label>Email</label><input type="email" name="email" value="{{ user.email }}" required></div>
+        <div class="form-group"><label>Phone Number</label><input type="text" name="phone" value="{{ user.phone or '' }}"></div>
+        <div class="form-group"><label>Department</label><input type="text" name="department" value="{{ user.department or '' }}"></div>
+        <div class="form-group"><label>Account Status</label><select name="status"><option value="Active" {% if user.status == 'Active' %}selected{% endif %}>Active</option><option value="Inactive" {% if user.status == 'Inactive' %}selected{% endif %}>Inactive (Deactivated)</option></select></div>
+        
+        {% if current_user.role == 'Super Admin' %}
+        <div class="form-group"><label>Role</label><select name="role"><option value="Admin" {% if user.role == 'Admin' %}selected{% endif %}>Admin</option><option value="Employee" {% if user.role == 'Employee' %}selected{% endif %}>Employee</option></select></div>
+        {% if user.role == 'Employee' %}
+        <div class="form-group">
+            <label>Reassign Employee to another Admin</label>
+            <select name="created_by_id">
+                {% for admin in admins %}<option value="{{ admin.id }}" {% if user.created_by_id == admin.id %}selected{% endif %}>{{ admin.name }}</option>{% endfor %}
+            </select>
+        </div>
+        {% endif %}
+        {% endif %}
+
+        <div class="form-actions"><button type="submit" class="btn">Save Changes</button><a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a></div>
+    </form>
+</div>
+{% endblock %}
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\group_detail.html ===
+{% extends "base.html" %}
+{% block title %}Group Details{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="header">
+        <h2>Group: {{ group.name }}</h2>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <div class="management-section">
+        <h3>Edit Group Information</h3>
+        <form method="POST" action="{{ url_for('edit_group', group_id=group.id) }}">
+            <div class="form-group">
+                <label>Group Name</label>
+                <input type="text" name="name" value="{{ group.name }}" required>
+            </div>
+            <div class="form-group">
+                <label>Location Address</label>
+                <input type="text" name="location_address" value="{{ group.location_address or '' }}">
+            </div>
+            <div class="form-group-inline">
+                <div class="form-group"><label>Latitude</label><input type="number" step="any" name="location_lat" value="{{ group.location_lat }}" required></div>
+                <div class="form-group"><label>Longitude</label><input type="number" step="any" name="location_lon" value="{{ group.location_lon }}" required></div>
+            </div>
+            <div class="form-group-inline">
+                <div class="form-group"><label>Radius (m)</label><input type="number" name="radius" value="{{ group.radius }}" required></div>
+                <div class="form-group"><label>Warning Radius (m)</label><input type="number" name="warning_radius" value="{{ group.warning_radius }}" required></div>
+            </div>
+            {% if current_user.role == 'Super Admin' %}
+            <div class="form-group">
+                <label for="owner_admin_id">Assign Owner Admin</label>
+                <select name="owner_admin_id" required>
+                    {% for admin in admins %}
+                    <option value="{{ admin.id }}" {% if admin.id == group.owner_admin_id %}selected{% endif %}>{{ admin.name }} ({{ admin.email }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+            <button type="submit" class="btn">Save Changes</button>
+        </form>
+    </div>
+
+    <div class="management-section">
+        <h3>Manage Members ({{ group.members|length }})</h3>
+        <div class="user-list">
+            {% for member in group.members %}
+            <div class="user-item">
+                <div class="user-details">
+                    <strong>{{ member.name }}</strong>
+                    <small>{{ member.email }} | ID: {{ member.emp_id }}</small>
+                </div>
+                <div class="user-actions">
+                    <form method="POST" action="{{ url_for('manage_group_members', group_id=group.id) }}" class="inline-form">
+                        <input type="hidden" name="action" value="transfer">
+                        <input type="hidden" name="employee_id_to_transfer" value="{{ member.id }}">
+                        <select name="target_group_id" onchange="this.form.submit()">
+                            <option>Transfer to...</option>
+                            {% for g in all_groups %}
+                            <option value="{{ g.id }}">{{ g.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                    <form method="POST" action="{{ url_for('manage_group_members', group_id=group.id) }}" class="inline-form">
+                        <input type="hidden" name="action" value="remove">
+                        <input type="hidden" name="employee_id_to_remove" value="{{ member.id }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <p>No employees are assigned to this group.</p>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="management-section">
+        <h3>Add Employees to Group</h3>
+        <form method="POST" action="{{ url_for('manage_group_members', group_id=group.id) }}">
+            <input type="hidden" name="action" value="add">
+            <div class="form-group">
+                <label>Select available employees</label>
+                <select name="employee_ids_to_add" multiple class="multi-select">
+                    {% for emp in available_employees %}
+                    <option value="{{ emp.id }}">{{ emp.name }} ({{ emp.emp_id }})</option>
+                    {% endfor %}
+                </select>
+                <small>Hold Ctrl (or Cmd on Mac) to select multiple.</small>
+            </div>
+            <button type="submit" class="btn">Add Selected</button>
+        </form>
+    </div>
+
+    <div class="management-section danger-zone">
+        <h3>Delete Group</h3>
+        <p>This will unassign all members from this group. This action cannot be undone.</p>
+        <form method="POST" action="{{ url_for('delete_group', group_id=group.id) }}" onsubmit="return confirm('Are you sure you want to permanently delete this group?');">
+            <button type="submit" class="btn btn-danger">Delete This Group</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\login.html ===
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Login</h1>
+    <form method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" name="email" value="superadmin@email.com" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" name="password" value="123456" required>
+        </div>
+        <button type="submit" class="btn">Login</button>
+    </form>
+</div>
+{% endblock %}
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\new_group.html ===
+{% extends "base.html" %}
+{% block title %}Group Details{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="header">
+        <h2>Group: {{ group.name }}</h2>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <div class="management-section">
+        <h3>Edit Group Information</h3>
+        <form method="POST" action="{{ url_for('edit_group', group_id=group.id) }}">
+            <!-- Edit form fields... similar to create_group form -->
+            <div class="form-group">
+                <label>Group Name</label>
+                <input type="text" name="name" value="{{ group.name }}" required>
+            </div>
+            <div class="form-group">
+                <label>Location Address</label>
+                <input type="text" name="location_address" value="{{ group.location_address or '' }}">
+            </div>
+            <div class="form-group-inline">
+                <div class="form-group"><label>Latitude</label><input type="number" step="any" name="location_lat" value="{{ group.location_lat }}" required></div>
+                <div class="form-group"><label>Longitude</label><input type="number" step="any" name="location_lon" value="{{ group.location_lon }}" required></div>
+            </div>
+            <div class="form-group-inline">
+                <div class="form-group"><label>Radius (m)</label><input type="number" name="radius" value="{{ group.radius }}" required></div>
+                <div class="form-group"><label>Warning Radius (m)</label><input type="number" name="warning_radius" value="{{ group.warning_radius }}" required></div>
+            </div>
+            <button type="submit" class="btn">Save Changes</button>
+        </form>
+    </div>
+
+    <div class="management-section">
+        <h3>Manage Members ({{ group.members|length }})</h3>
+        <div class="user-list">
+            {% for member in group.members %}
+            <div class="user-item">
+                <div class="user-details">
+                    <strong>{{ member.name }}</strong>
+                    <small>{{ member.email }} | ID: {{ member.emp_id }}</small>
+                </div>
+                <div class="user-actions">
+                    <form method="POST" action="{{ url_for('manage_group_members', group_id=group.id) }}">
+                        <input type="hidden" name="action" value="transfer">
+                        <input type="hidden" name="employee_id_to_transfer" value="{{ member.id }}">
+                        <select name="target_group_id" onchange="this.form.submit()">
+                            <option>Transfer to...</option>
+                            {% for g in all_groups %}
+                            <option value="{{ g.id }}">{{ g.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                    <form method="POST" action="{{ url_for('manage_group_members', group_id=group.id) }}">
+                        <input type="hidden" name="action" value="remove">
+                        <input type="hidden" name="employee_id_to_remove" value="{{ member.id }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <p>No employees are assigned to this group.</p>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="management-section">
+        <h3>Add Employees to Group</h3>
+        <form method="POST" action="{{ url_for('manage_group_members', group_id=group.id) }}">
+            <input type="hidden" name="action" value="add">
+            <div class="form-group">
+                <label>Select available employees</label>
+                <select name="employee_ids_to_add" multiple class="multi-select">
+                    {% for emp in available_employees %}
+                    <option value="{{ emp.id }}">{{ emp.name }} ({{ emp.emp_id }})</option>
+                    {% endfor %}
+                </select>
+                <small>Hold Ctrl (or Cmd on Mac) to select multiple.</small>
+            </div>
+            <button type="submit" class="btn">Add Selected</button>
+        </form>
+    </div>
+
+    <div class="management-section danger-zone">
+        <h3>Delete Group</h3>
+        <p>This will unassign all members from this group. This action cannot be undone.</p>
+        <form method="POST" action="{{ url_for('delete_group', group_id=group.id) }}" onsubmit="return confirm('Are you sure you want to permanently delete this group?');">
+            <button type="submit" class="btn btn-danger">Delete This Group</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\profile.html ===
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>My Profile</h2>
+    <form method="POST" action="{{ url_for('profile') }}">
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" name="name" value="{{ current_user.name }}" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" name="phone" value="{{ current_user.phone or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="email">Email (Cannot be changed)</label>
+            <input type="email" name="email" value="{{ current_user.email }}" readonly class="readonly-input">
+        </div>
+
+        <hr class="form-divider">
+
+        <h3>Change Password</h3>
+        <p><small>Leave these fields blank to keep your current password.</small></p>
+        <div class="form-group">
+            <label for="current_password">Current Password</label>
+            <input type="password" name="current_password" placeholder="Enter your current password">
+        </div>
+        <div class="form-group">
+            <label for="new_password">New Password</label>
+            <input type="password" name="new_password" placeholder="Enter a strong new password">
+            <small class="password-rules">Must be 8+ chars with uppercase, lowercase, number, and special character.</small>
+        </div>
+        <div class="form-group">
+            <label for="confirm_password">Confirm New Password</label>
+            <input type="password" name="confirm_password" placeholder="Confirm your new password">
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn">Update Profile</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\reports.html ===
+{% extends "base.html" %}
+{% block title %}Alerts Report{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="header">
+        <h2>Alerts Report</h2>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <form method="GET" action="{{ url_for('reports') }}" class="filter-form">
+        <div class="form-group">
+            <label>Filter by Employee</label>
+            <select name="user_id"><option value="">All Employees</option>{% for u in users %}<option value="{{ u.id }}" {% if u.id == selected_user %}selected{% endif %}>{{ u.name }}</option>{% endfor %}</select>
+        </div>
+        <div class="form-group">
+            <label>Filter by Group</label>
+            <select name="group_id"><option value="">All Groups</option>{% for g in groups %}<option value="{{ g.id }}" {% if g.id == selected_group %}selected{% endif %}>{{ g.name }}</option>{% endfor %}</select>
+        </div>
+        <div class="form-group-inline">
+            <div class="form-group"><label>Start Date</label><input type="date" name="start_date" value="{{ start_date or '' }}"></div>
+            <div class="form-group"><label>End Date</label><input type="date" name="end_date" value="{{ end_date or '' }}"></div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn">Apply Filters</button>
+            <a href="{{ url_for('export_reports', user_id=selected_user, group_id=selected_group, start_date=start_date, end_date=end_date) }}" class="btn">Export as CSV</a>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Filtered Results</h3>
+    <table class="report-table">
+        <thead><tr><th>Timestamp</th><th>Employee</th><th>Group</th><th>Alert Type</th><th>Location</th></tr></thead>
+        <tbody>
+            {% for alert in alerts %}
+            <tr class="alert-row-{{ alert.alert_type.lower() }}">
+                <td>{{ alert.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ alert.user.name }}</td>
+                <td>{{ alert.user.group.name if alert.user.group else 'N/A' }}</td>
+                <td>{{ alert.alert_type }}</td>
+                <td>{{ alert.lat|round(4) }}, {{ alert.lon|round(4) }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">No alerts found for the selected criteria.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\setup.html ===
+{% extends "base.html" %}
+{% block title %}Account Setup{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>First-Time Account Setup</h1>
+    <p>Please set up your account details to continue.</p>
+    <form method="POST" action="{{ url_for('setup') }}">
+        <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" name="name" value="{{ current_user.name }}" required>
+        </div>
+        <div class="form-group">
+            <label for="password">New Password</label>
+            <input type="password" name="password" required>
+            <small class="password-rules">Must be 8+ chars with uppercase, lowercase, number, and special character.</small>
+        </div>
+        <button type="submit" class="btn">Save and Continue</button>
+    </form>
+</div>
+{% endblock %}
+
+
+=== FILE: E:\iema codes\employee_tracker_py\templates\track.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Tracking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body { padding: 0; margin: 0; display: flex; flex-direction: column; height: 100vh; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+        #employee-map { flex-grow: 1; width: 100%; background-color: #e0e0e0; }
+        .status-panel { padding: 15px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 1000; }
+        .status-indicator { display: inline-block; width: 15px; height: 15px; border-radius: 50%; margin-right: 10px; vertical-align: middle; }
+        .tracking-active { background-color: #2ecc71; }
+        .tracking-paused { background-color: #e74c3c; }
+        .tracking-offline { background-color: #f39c12; }
+        .sync-status { font-size: 0.8em; color: #7f8c8d; margin-top: 10px; }
+        .custom-notification { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); padding: 10px 20px; border-radius: 5px; color: white; z-index: 2000; display: none; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .notif-warning { background-color: #f39c12; }
+        .notif-breach { background-color: #e74c3c; }
+        .notif-safe { background-color: #2ecc71; }
+    </style>
+</head>
+<body>
+    <div id="notification-bar" class="custom-notification"></div>
+    <div class="status-panel">
+        <div class="header">
+            <h2>Welcome, {{ current_user.name }}</h2>
+            <div>
+                <a href="{{ url_for('profile') }}" class="btn btn-sm btn-secondary">My Profile</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-sm btn-secondary">Logout</a>
+            </div>
+        </div>
+        <div>
+            <span id="tracking-indicator" class="status-indicator tracking-paused"></span>
+            <span id="tracking-status-text">Initializing...</span>
+        </div>
+        <div id="sync-status" class="sync-status">Awaiting connection.</div>
+    </div>
+    <div id="employee-map"></div>
+
+<script>
+    const statusIndicator = document.getElementById('tracking-indicator');
+    const statusText = document.getElementById('tracking-status-text');
+    const syncStatus = document.getElementById('sync-status');
+    const notificationBar = document.getElementById('notification-bar');
+    let locationCache = JSON.parse(localStorage.getItem('locationCache')) || [];
+    let watchId = null;
+
+    const map = L.map('employee-map').setView([22.5726, 88.4339], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: 'Â© OpenStreetMap' }).addTo(map);
+    let employeeMarker, radiusCircle, warningCircle;
+    
+    function showNotification(message, type) {
+        notificationBar.textContent = message;
+        notificationBar.className = `custom-notification notif-${type}`;
+        notificationBar.style.display = 'block';
+        setTimeout(() => { notificationBar.style.display = 'none'; }, 4000);
+    }
+
+    function updateMap(lat, lon) {
+        if (!employeeMarker) {
+            employeeMarker = L.marker([lat, lon]).addTo(map);
+        } else {
+            employeeMarker.setLatLng([lat, lon]);
+        }
+        if (!map.getBounds().contains([lat, lon])) {
+            map.panTo([lat, lon]);
+        }
+    }
+
+    function drawGeofenceCircles(geofence) {
+        if (!geofence) {
+            statusText.textContent = "Tracking active (Not in a group)"; return;
+        };
+        if (radiusCircle) map.removeLayer(radiusCircle);
+        if (warningCircle) map.removeLayer(warningCircle);
+        
+        const center = [geofence.lat, geofence.lon];
+        radiusCircle = L.circle(center, { radius: geofence.radius, color: 'red', fillColor: '#f03', fillOpacity: 0.1 }).addTo(map);
+        warningCircle = L.circle(center, { radius: geofence.warning_radius, color: 'green', fillColor: '#2ecc71', fillOpacity: 0.1 }).addTo(map);
+        map.fitBounds(radiusCircle.getBounds());
+    }
+    
+    function sendLocationData(position) {
+        const { latitude, longitude, accuracy } = position.coords;
+        const data = { lat: latitude, lon: longitude, accuracy: accuracy };
+        
+        updateMap(latitude, longitude);
+        statusIndicator.className = 'status-indicator tracking-active';
+
+        if (navigator.onLine) {
+            fetch("{{ url_for('api_update_location') }}", { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+            .then(response => {
+                if (!response.ok) return response.json().then(err => { throw new Error(err.message) });
+                return response.json();
+            })
+            .then(result => {
+                statusText.textContent = `Tracking Active. Status: ${result.geofence_status}`;
+                syncStatus.textContent = `Last sync: ${new Date().toLocaleTimeString()}`;
+                if (result.alert_message) {
+                    let type = result.geofence_status === 'warning' ? 'warning' : (result.geofence_status === 'outside' ? 'breach' : 'safe');
+                    showNotification(result.alert_message, type);
+                }
+            })
+            .catch(error => {
+                statusText.textContent = `Error: ${error.message}`;
+                statusIndicator.className = 'status-indicator tracking-paused';
+                cacheLocation(data);
+            });
+        } else {
+            statusIndicator.className = 'status-indicator tracking-offline';
+            cacheLocation(data);
+        }
+    }
+
+    function cacheLocation(data) {
+        locationCache.push(data);
+        localStorage.setItem('locationCache', JSON.stringify(locationCache));
+        statusText.textContent = 'Tracking Offline. Data is being saved.';
+        syncStatus.textContent = `Cached points: ${locationCache.length}`;
+    }
+
+    function handleLocationError(error) {
+        statusIndicator.className = 'status-indicator tracking-paused';
+        statusText.textContent = `Error: ${error.message}`;
+        if (watchId) navigator.geolocation.clearWatch(watchId);
+    }
+
+    function syncOfflineData() {
+        if (navigator.onLine && locationCache.length > 0) {
+            syncStatus.textContent = `Syncing ${locationCache.length} offline points...`;
+            const dataToSend = locationCache.shift();
+            fetch("{{ url_for('api_update_location') }}", { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dataToSend)})
+            .then(response => {
+                if(response.ok) {
+                    localStorage.setItem('locationCache', JSON.stringify(locationCache));
+                    if(locationCache.length > 0) syncOfflineData();
+                    else syncStatus.textContent = 'Offline data synced!';
+                } else { locationCache.unshift(dataToSend); }
+            }).catch(error => { locationCache.unshift(dataToSend); });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (confirm("This app requires your location to function. Allow location access 'while using the app' and enable 'background location tracking' if prompted for the best experience. Click OK to continue.")) {
+            if ('geolocation' in navigator) {
+                statusText.textContent = 'Requesting location...';
+                fetch("{{ url_for('api_get_geofence_data') }}").then(res => res.json()).then(drawGeofenceCircles);
+                const options = { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 };
+                watchId = navigator.geolocation.watchPosition(sendLocationData, handleLocationError, options);
+                setInterval(syncOfflineData, 15000);
+            } else {
+                statusText.textContent = 'Geolocation is not supported by your browser.';
+            }
+        } else {
+            statusText.textContent = 'Location permission denied. Tracking cannot start.';
+        }
+    });
+</script>
+</body>
+</html>
+
+
+=== FILE: E:\iema codes\employee_tracker_py\app.py ===
+import os
+import secrets
+import re
+from datetime import datetime, timedelta
+from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, Response
+from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
+from flask_bcrypt import Bcrypt
+from haversine import haversine, haversine_vector, Unit, inverse_haversine, Direction
+from sqlalchemy import func
+import io
+import csv
+import random
+import time
+import threading
+
+app = Flask(__name__)
+app.config['SECRET_KEY'] = 'a-very-secret-and-secure-key-for-phase-7-final-live'
+basedir = os.path.abspath(os.path.dirname(__file__))
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'database.db')
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+bcrypt = Bcrypt(app)
+login_manager = LoginManager(app)
+login_manager.login_view = 'login'
+login_manager.login_message_category = 'info'
+
+online_users = {}
+
+# --- Mock Movement Simulation ---
+simulation_thread = None
+simulation_active = False
+SIMULATED_USER_ID = None # Will be set to the first available employee
+SECTOR_V_KOLKATA = (22.5726, 88.4339) 
+
+def is_password_strong(password):
+    if len(password) < 8: return False, "Password must be at least 8 characters long."
+    if not re.search(r"[A-Z]", password): return False, "Password must contain an uppercase letter."
+    if not re.search(r"[a-z]", password): return False, "Password must contain a lowercase letter."
+    if not re.search(r"\d", password): return False, "Password must contain a number."
+    if not re.search(r"[!@#$%^&*(),.?\":{}|<>]", password): return False, "Password must contain a special character."
+    return True, "Password is strong."
+
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
+
+class ActionLog(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+    action = db.Column(db.String(255), nullable=False)
+    user = db.relationship('User', foreign_keys=[user_id])
+
+class Alert(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    alert_type = db.Column(db.String(50), nullable=False)
+    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+    lat = db.Column(db.Float)
+    lon = db.Column(db.Float)
+    admin_acknowledged = db.Column(db.Boolean, default=False)
+    message = db.Column(db.String(255))
+
+class Location(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+    lat = db.Column(db.Float, nullable=False)
+    lon = db.Column(db.Float, nullable=False)
+    accuracy = db.Column(db.Float)
+    status = db.Column(db.String(20), nullable=False)
+
+class Group(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), unique=True, nullable=False)
+    location_address = db.Column(db.String(255))
+    location_lat = db.Column(db.Float)
+    location_lon = db.Column(db.Float)
+    radius = db.Column(db.Float, nullable=False)
+    warning_radius = db.Column(db.Float, nullable=False)
+    owner_admin_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    owner = db.relationship('User', foreign_keys=[owner_admin_id], backref='owned_groups')
+
+class User(db.Model, UserMixin):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    phone = db.Column(db.String(20), nullable=True)
+    password_hash = db.Column(db.String(128), nullable=False)
+    role = db.Column(db.String(50), nullable=False)
+    department = db.Column(db.String(100))
+    emp_id = db.Column(db.String(50), unique=True, nullable=True)
+    status = db.Column(db.String(20), default='Inactive')
+    is_setup_complete = db.Column(db.Boolean, default=False)
+    invite_token = db.Column(db.String(32), unique=True, nullable=True)
+    created_by_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=True)
+    creator = db.relationship('User', foreign_keys=[created_by_id], remote_side=[id], backref='created_users')
+    group_id = db.Column(db.Integer, db.ForeignKey('group.id'), nullable=True)
+    group = db.relationship('Group', foreign_keys=[group_id], backref='members')
+    locations = db.relationship('Location', backref='user', lazy=True, cascade="all, delete-orphan")
+    alerts = db.relationship('Alert', backref='user', lazy=True, cascade="all, delete-orphan")
+    action_logs = db.relationship('ActionLog', foreign_keys=[ActionLog.user_id], cascade="all, delete-orphan")
+    is_flagged = db.Column(db.Boolean, default=False)
+    tracking_enabled = db.Column(db.Boolean, default=True)
+
+    def set_password(self, password):
+        self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
+    def check_password(self, password):
+        return bcrypt.check_password_hash(self.password_hash, password)
+
+def log_action(user, action_str):
+    log = ActionLog(user_id=user.id, action=action_str)
+    db.session.add(log)
+
+def mock_movement_simulator():
+    global simulation_active, SIMULATED_USER_ID
+    with app.app_context():
+        if not SIMULATED_USER_ID:
+            first_employee = User.query.filter_by(role='Employee').first()
+            if not first_employee:
+                print("SIMULATION: No employees found to simulate.")
+                simulation_active = False
+                return
+            SIMULATED_USER_ID = first_employee.id
+
+        employee = User.query.get(SIMULATED_USER_ID)
+        if not employee or not employee.group:
+            print(f"SIMULATION: Employee {employee.name} not in a group. Stopping.")
+            simulation_active = False
+            return
+        
+        group_center = (employee.group.location_lat, employee.group.location_lon)
+        current_pos = group_center
+        direction = random.choice(list(Direction))
+
+        print(f"SIMULATION: Starting for {employee.name} in group {employee.group.name}. Center: {group_center}")
+
+        while simulation_active:
+            distance_to_move = random.uniform(20, 50) # meters
+            current_pos = inverse_haversine(current_pos, distance_to_move, direction)
+            
+            distance_from_center = haversine(group_center, current_pos, unit=Unit.METERS)
+
+            if distance_from_center > employee.group.radius * 1.2:
+                direction = haversine_vector(current_pos, group_center)[1] # Turn back towards center
+
+            last_loc = Location.query.filter_by(user_id=employee.id).order_by(Location.timestamp.desc()).first()
+            prev_status = last_loc.status if last_loc else "unknown"
+            
+            new_status = "ungrouped"
+            if distance_from_center <= employee.group.warning_radius: new_status = "inside"
+            elif distance_from_center <= employee.group.radius: new_status = "warning"
+            else: new_status = "outside"
+
+            if new_status == "warning" and prev_status == "inside":
+                db.session.add(Alert(user_id=employee.id, alert_type="Warning", lat=current_pos[0], lon=current_pos[1]))
+            elif new_status == "outside" and prev_status != "outside":
+                db.session.add(Alert(user_id=employee.id, alert_type="Breach", lat=current_pos[0], lon=current_pos[1]))
+            elif new_status == "inside" and prev_status != "inside":
+                db.session.add(Alert(user_id=employee.id, alert_type="SafeReturn", lat=current_pos[0], lon=current_pos[1]))
+
+            new_location = Location(user_id=employee.id, lat=current_pos[0], lon=current_pos[1], accuracy=10, status=new_status)
+            db.session.add(new_location)
+            db.session.commit()
+            
+            time.sleep(random.randint(5, 10))
+    print("SIMULATION: Thread finished.")
+
+@app.before_request
+def before_request_callback():
+    if current_user.is_authenticated:
+        online_users[current_user.id] = datetime.utcnow()
+
+@app.cli.command("init-db")
+def init_db_command():
+    db.create_all()
+    if not User.query.filter_by(role='Super Admin').first():
+        super_admin = User(name='Default Super Admin', email='superadmin@email.com', role='Super Admin', status='Active')
+        super_admin.set_password('123456')
+        db.session.add(super_admin)
+        db.session.commit()
+    print("Database initialized/updated!")
+
+@app.route('/', methods=['GET', 'POST'])
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if current_user.is_authenticated:
+        if current_user.role == 'Employee': return redirect(url_for('track_me'))
+        return redirect(url_for('dashboard'))
+    if request.method == 'POST':
+        user = User.query.filter_by(email=request.form.get('email')).first()
+        if user and user.status == 'Active' and user.check_password(request.form.get('password')):
+            login_user(user)
+            online_users[user.id] = datetime.utcnow()
+            log_action(user, "User logged in.")
+            db.session.commit()
+            flash('Logged in successfully.', 'success')
+            if not user.is_setup_complete: return redirect(url_for('setup'))
+            if user.role == 'Employee': return redirect(url_for('track_me'))
+            return redirect(url_for('dashboard'))
+        else:
+            flash('Login failed. Check credentials or account status.', 'danger')
+    return render_template('login.html')
+
+@app.route('/setup', methods=['GET', 'POST'])
+@login_required
+def setup():
+    if current_user.is_setup_complete: return redirect(url_for('dashboard'))
+    if request.method == 'POST':
+        user, user.name, new_password = current_user, request.form.get('name'), request.form.get('password')
+        is_strong, message = is_password_strong(new_password)
+        if not is_strong:
+            flash(message, 'danger'); return render_template('setup.html')
+        user.set_password(new_password)
+        user.is_setup_complete = True
+        log_action(user, "Completed initial account setup.")
+        db.session.commit()
+        flash('Account setup complete! Welcome.', 'success')
+        return redirect(url_for('dashboard'))
+    return render_template('setup.html')
+
+@app.route('/logout')
+@login_required
+def logout():
+    log_action(current_user, "User logged out.")
+    db.session.commit()
+    online_users.pop(current_user.id, None)
+    logout_user()
+    flash('You have been logged out.', 'info')
+    return redirect(url_for('login'))
+
+@app.route('/activate/<token>', methods=['GET', 'POST'])
+def activate_account(token):
+    user = User.query.filter_by(invite_token=token, status='Inactive').first()
+    if not user:
+        flash('This invitation link is invalid or has already been used.', 'danger'); return redirect(url_for('login'))
+    if request.method == 'POST':
+        password = request.form.get('password')
+        is_strong, message = is_password_strong(password)
+        if not is_strong:
+            flash(message, 'danger'); return render_template('activate.html', user=user)
+        user.set_password(password)
+        user.status, user.is_setup_complete, user.invite_token = 'Active', True, None
+        log_action(user, "Activated account via invite link.")
+        db.session.commit()
+        flash('Your account has been activated! You may now log in.', 'success')
+        return redirect(url_for('login'))
+    return render_template('activate.html', user=user)
+
+@app.route('/profile', methods=['GET', 'POST'])
+@login_required
+def profile():
+    if request.method == 'POST':
+        user = current_user
+        user.name, user.phone = request.form.get('name'), request.form.get('phone')
+        current_password, new_password, confirm_password = request.form.get('current_password'), request.form.get('new_password'), request.form.get('confirm_password')
+        if new_password:
+            if not user.check_password(current_password):
+                flash('Your current password is incorrect. Please try again.', 'danger'); return render_template('profile.html')
+            if new_password != confirm_password:
+                flash('New passwords do not match.', 'danger'); return render_template('profile.html')
+            is_strong, message = is_password_strong(new_password)
+            if not is_strong:
+                flash(message, 'danger'); return render_template('profile.html')
+            user.set_password(new_password)
+            log_action(user, "Updated their own password.")
+            flash('Your password has been updated successfully.', 'success')
+        log_action(user, "Updated their own profile information.")
+        db.session.commit()
+        flash('Your profile has been updated.', 'success')
+        if user.role == "Employee": return redirect(url_for('track_me'))
+        return redirect(url_for('dashboard'))
+    return render_template('profile.html')
+
+@app.route('/track')
+@login_required
+def track_me():
+    if current_user.role != 'Employee':
+        flash('Only employees can access the tracking page.', 'warning')
+        return redirect(url_for('dashboard'))
+    return render_template('track.html')
+
+@app.route('/dashboard')
+@login_required
+def dashboard():
+    if current_user.role == 'Employee': return redirect(url_for('track_me'))
+    if not current_user.is_setup_complete: return redirect(url_for('setup'))
+    
+    search_term = request.args.get('search', '').strip()
+    
+    summary = {}
+    if current_user.role == 'Super Admin':
+        user_query, group_query = User.query.filter_by(role='Admin'), Group.query
+        summary['total_employees'] = User.query.filter_by(role='Employee').count()
+        summary['active_employees'] = User.query.filter_by(role='Employee', status='Active').count()
+        summary['total_groups'] = Group.query.count()
+        summary['active_alerts'] = Alert.query.filter_by(admin_acknowledged=False).count()
+    elif current_user.role == 'Admin':
+        user_query = User.query.filter_by(role='Employee', created_by_id=current_user.id)
+        group_query = Group.query.filter_by(owner_admin_id=current_user.id)
+        summary['total_employees'] = user_query.count()
+        summary['active_employees'] = user_query.filter_by(status='Active').count()
+        summary['total_groups'] = group_query.count()
+        employee_ids = [u.id for u in user_query.all()]
+        summary['active_alerts'] = Alert.query.filter(Alert.user_id.in_(employee_ids), Alert.admin_acknowledged==False).count()
+
+    if search_term: user_query = user_query.filter(User.name.ilike(f'%{search_term}%'))
+    
+    managed_users = user_query.order_by(User.name).all()
+    if current_user.role == 'Super Admin':
+        for admin in managed_users:
+            admin.managed_employee_count = User.query.filter_by(created_by_id=admin.id).count()
+
+    managed_groups = group_query.order_by(Group.name).all()
+    
+    return render_template('dashboard.html', managed_users=managed_users, managed_groups=managed_groups, search_term=search_term, summary=summary, simulation_active=simulation_active)
+
+@app.route('/users/export')
+@login_required
+def export_users():
+    if current_user.role not in ['Super Admin', 'Admin']: return redirect(url_for('dashboard'))
+    if current_user.role == 'Super Admin':
+        users_to_export = User.query.filter(User.role.in_(['Admin', 'Employee'])).all()
+    else:
+        users_to_export = User.query.filter_by(created_by_id=current_user.id).all()
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(['ID', 'Name', 'Email', 'Role', 'Department', 'Status', 'Group'])
+    for user in users_to_export:
+        writer.writerow([user.emp_id or user.id, user.name, user.email, user.role, user.department, user.status, user.group.name if user.group else 'N/A'])
+    output.seek(0)
+    return Response(output, mimetype="text/csv", headers={"Content-Disposition":"attachment;filename=users_export.csv"})
+
+@app.route('/logs')
+@login_required
+def action_logs():
+    if current_user.role != 'Super Admin':
+        flash("Permission denied.", "danger"); return redirect(url_for('dashboard'))
+    logs = ActionLog.query.order_by(ActionLog.timestamp.desc()).limit(200).all()
+    return render_template('action_logs.html', logs=logs)
+
+@app.route('/create_user', methods=['POST'])
+@login_required
+def create_user():
+    email = request.form.get('email')
+    if User.query.filter_by(email=email).first():
+        flash('A user with this email already exists.', 'danger'); return redirect(url_for('dashboard'))
+    role_to_create = 'Admin' if current_user.role == 'Super Admin' else 'Employee'
+    new_user = User( name=request.form.get('name'), email=email, phone=request.form.get('phone'), role=role_to_create, department=request.form.get('department'), emp_id=request.form.get('emp_id') if role_to_create == 'Employee' else None, invite_token=secrets.token_hex(16), created_by_id=current_user.id )
+    new_user.set_password(secrets.token_urlsafe(16))
+    db.session.add(new_user)
+    log_action(current_user, f"Created new user: {new_user.name} ({new_user.email}) with role {role_to_create}.")
+    db.session.commit()
+    invite_link = url_for('activate_account', token=new_user.invite_token, _external=True)
+    flash(f"{role_to_create} '{new_user.name}' created. Invite Link: {invite_link}", 'success')
+    return redirect(url_for('dashboard'))
+
+@app.route('/edit_user/<int:user_id>', methods=['GET', 'POST'])
+@login_required
+def edit_user(user_id):
+    user_to_edit = User.query.get_or_404(user_id)
+    if (current_user.role == 'Admin' and user_to_edit.created_by_id != current_user.id) or (current_user.role == 'Employee'):
+        flash('You do not have permission to edit this user.', 'danger'); return redirect(url_for('dashboard'))
+    if request.method == 'POST':
+        user_to_edit.email, user_to_edit.phone, user_to_edit.department, user_to_edit.status = request.form.get('email'), request.form.get('phone'), request.form.get('department'), request.form.get('status')
+        if current_user.role == 'Super Admin': 
+            user_to_edit.role = request.form.get('role')
+            if user_to_edit.role == 'Employee':
+                new_admin_id = request.form.get('created_by_id')
+                if new_admin_id: user_to_edit.created_by_id = new_admin_id
+        log_action(current_user, f"Edited user: {user_to_edit.name} ({user_to_edit.id}).")
+        db.session.commit()
+        flash(f"User '{user_to_edit.name}' has been updated.", 'success')
+        return redirect(url_for('dashboard'))
+    admins = User.query.filter_by(role='Admin').all() if current_user.role == 'Super Admin' else None
+    return render_template('edit_user.html', user=user_to_edit, admins=admins)
+
+@app.route('/delete_user/<int:user_id>', methods=['POST'])
+@login_required
+def delete_user(user_id):
+    user_to_delete = User.query.get_or_404(user_id)
+    if (current_user.role == 'Admin' and user_to_delete.created_by_id != current_user.id) or (current_user.role == 'Employee'):
+        flash('You do not have permission to delete this user.', 'danger'); return redirect(url_for('dashboard'))
+    log_action(current_user, f"Deleted user: {user_to_delete.name} ({user_to_delete.email}).")
+    flash(f"User '{user_to_delete.name}' has been deleted.", 'success')
+    db.session.delete(user_to_delete)
+    db.session.commit()
+    return redirect(url_for('dashboard'))
+
+@app.route('/create_group', methods=['GET', 'POST'])
+@login_required
+def create_group():
+    if current_user.role not in ['Super Admin', 'Admin']:
+        flash('You do not have permission.', 'danger'); return redirect(url_for('dashboard'))
+    if request.method == 'POST':
+        owner_id = request.form.get('owner_admin_id') if current_user.role == 'Super Admin' else current_user.id
+        new_group = Group( name=request.form.get('name'), location_address=request.form.get('location_address'), location_lat=float(request.form.get('location_lat')), location_lon=float(request.form.get('location_lon')), radius=float(request.form.get('radius')), warning_radius=float(request.form.get('warning_radius')), owner_admin_id=owner_id )
+        db.session.add(new_group)
+        for emp_id in request.form.getlist('employee_ids'):
+            User.query.get(emp_id).group = new_group
+        log_action(current_user, f"Created new group: {new_group.name}.")
+        db.session.commit()
+        flash(f"Group '{new_group.name}' created successfully.", 'success')
+        return redirect(url_for('dashboard'))
+    admins = User.query.filter_by(role='Admin').all()
+    available_employees = User.query.filter_by(role='Employee', group_id=None).all()
+    return render_template('create_group.html', available_employees=available_employees, admins=admins)
+
+@app.route('/group/<int:group_id>')
+@login_required
+def group_detail(group_id):
+    group = Group.query.get_or_404(group_id)
+    if current_user.role == 'Admin' and group.owner_admin_id != current_user.id:
+        flash('You do not have permission to view this group.', 'danger'); return redirect(url_for('dashboard'))
+    available_employees = User.query.filter_by(role='Employee', group_id=None).all()
+    all_groups = Group.query.filter(Group.id != group_id).all()
+    admins = User.query.filter_by(role='Admin').all()
+    return render_template('group_detail.html', group=group, available_employees=available_employees, all_groups=all_groups, admins=admins)
+
+@app.route('/group/<int:group_id>/edit', methods=['POST'])
+@login_required
+def edit_group(group_id):
+    group = Group.query.get_or_404(group_id)
+    if current_user.role == 'Admin' and group.owner_admin_id != current_user.id:
+        flash('You do not have permission to edit this group.', 'danger'); return redirect(url_for('dashboard'))
+    group.name, group.location_address = request.form.get('name'), request.form.get('location_address')
+    group.location_lat, group.location_lon = float(request.form.get('location_lat')), float(request.form.get('location_lon'))
+    group.radius, group.warning_radius = float(request.form.get('radius')), float(request.form.get('warning_radius'))
+    if current_user.role == 'Super Admin':
+        group.owner_admin_id = request.form.get('owner_admin_id')
+    log_action(current_user, f"Edited group: {group.name}.")
+    db.session.commit()
+    flash('Group details updated successfully.', 'success')
+    return redirect(url_for('group_detail', group_id=group_id))
+
+@app.route('/group/<int:group_id>/manage_members', methods=['POST'])
+@login_required
+def manage_group_members(group_id):
+    group = Group.query.get_or_404(group_id)
+    if current_user.role == 'Admin' and group.owner_admin_id != current_user.id:
+        flash('Permission denied.', 'danger'); return redirect(url_for('dashboard'))
+    action = request.form.get('action')
+    if action == 'add':
+        ids = request.form.getlist('employee_ids_to_add')
+        for emp_id in ids: User.query.get(emp_id).group_id = group_id
+        log_action(current_user, f"Added {len(ids)} members to group {group.name}.")
+        flash(f"{len(ids)} employee(s) added.", 'success')
+    elif action == 'remove':
+        employee = User.query.get(request.form.get('employee_id_to_remove')); employee.group_id = None
+        log_action(current_user, f"Removed {employee.name} from group {group.name}.")
+        flash(f"Employee '{employee.name}' removed.", 'success')
+    elif action == 'transfer':
+        employee = User.query.get(request.form.get('employee_id_to_transfer')); employee.group_id = request.form.get('target_group_id')
+        log_action(current_user, f"Transferred {employee.name} to a new group.")
+        flash(f"Employee '{employee.name}' transferred.", 'success')
+    db.session.commit()
+    return redirect(url_for('group_detail', group_id=group_id))
+
+@app.route('/group/<int:group_id>/delete', methods=['POST'])
+@login_required
+def delete_group(group_id):
+    group = Group.query.get_or_404(group_id)
+    if current_user.role == 'Admin' and group.owner_admin_id != current_user.id:
+        flash('Permission denied.', 'danger'); return redirect(url_for('dashboard'))
+    for member in group.members: member.group_id = None
+    log_action(current_user, f"Deleted group: {group.name}.")
+    db.session.delete(group)
+    db.session.commit()
+    flash(f"Group '{group.name}' has been deleted.", 'success')
+    return redirect(url_for('dashboard'))
+    
+@app.route('/user/<int:user_id>/toggle_tracking', methods=['POST'])
+@login_required
+def toggle_tracking(user_id):
+    user = User.query.get_or_404(user_id)
+    user.tracking_enabled = not user.tracking_enabled
+    status = "enabled" if user.tracking_enabled else "disabled"
+    log_action(current_user, f"Set tracking for {user.name} to {status}.")
+    db.session.commit()
+    flash(f"Tracking for {user.name} has been {status}.", 'info')
+    return redirect(url_for('dashboard'))
+
+@app.route('/user/<int:user_id>/flag', methods=['POST'])
+@login_required
+def flag_user(user_id):
+    user = User.query.get_or_404(user_id)
+    user.is_flagged = not user.is_flagged
+    status = "flagged" if user.is_flagged else "unflagged"
+    log_action(current_user, f"{status.capitalize()} user: {user.name}.")
+    db.session.commit()
+    flash(f"{user.name} has been {status}.", 'info')
+    return redirect(url_for('dashboard'))
+
+@app.route('/reports', methods=['GET'])
+@login_required
+def reports():
+    if current_user.role not in ['Super Admin', 'Admin']:
+        flash('Permission denied.', 'danger'); return redirect(url_for('dashboard'))
+    user_id, group_id, start_date_str, end_date_str = request.args.get('user_id', type=int), request.args.get('group_id', type=int), request.args.get('start_date'), request.args.get('end_date')
+    query = Alert.query.join(User).order_by(Alert.timestamp.desc())
+    if user_id: query = query.filter(Alert.user_id == user_id)
+    if group_id: query = query.filter(User.group_id == group_id)
+    if start_date_str: query = query.filter(Alert.timestamp >= datetime.fromisoformat(start_date_str))
+    if end_date_str: query = query.filter(Alert.timestamp <= datetime.fromisoformat(end_date_str))
+    alerts = query.all()
+    users, groups = User.query.filter_by(role='Employee').all(), Group.query.all()
+    return render_template('reports.html', alerts=alerts, users=users, groups=groups, selected_user=user_id, selected_group=group_id, start_date=start_date_str, end_date=end_date_str)
+
+@app.route('/reports/export')
+@login_required
+def export_reports():
+    user_id, group_id, start_date_str, end_date_str = request.args.get('user_id', type=int), request.args.get('group_id', type=int), request.args.get('start_date'), request.args.get('end_date')
+    query = Alert.query.join(User).order_by(Alert.timestamp.desc())
+    if user_id: query = query.filter(Alert.user_id == user_id)
+    if group_id: query = query.filter(User.group_id == group_id)
+    if start_date_str: query = query.filter(Alert.timestamp >= datetime.fromisoformat(start_date_str))
+    if end_date_str: query = query.filter(Alert.timestamp <= datetime.fromisoformat(end_date_str))
+    alerts = query.all()
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(['Timestamp', 'Employee Name', 'Employee ID', 'Group', 'Alert Type', 'Location (Lat, Lon)'])
+    for alert in alerts:
+        writer.writerow([alert.timestamp.strftime('%Y-%m-%d %H:%M:%S'), alert.user.name, alert.user.emp_id, alert.user.group.name if alert.user.group else 'N/A', alert.alert_type, f"{alert.lat}, {alert.lon}"])
+    output.seek(0)
+    return Response(output, mimetype="text/csv", headers={"Content-Disposition":"attachment;filename=alerts_report.csv"})
+
+@app.route('/api/online_status')
+@login_required
+def api_online_status():
+    online_ids = []
+    now = datetime.utcnow()
+    threshold = timedelta(minutes=2)
+    stale_users = [uid for uid, seen in online_users.items() if now - seen > threshold]
+    for uid in stale_users: online_users.pop(uid, None)
+    for user_id, last_seen in online_users.items():
+        if (now - last_seen) < threshold: online_ids.append(user_id)
+    return jsonify(online_user_ids=online_ids)
+
+@app.route('/api/update_location', methods=['POST'])
+@login_required
+def api_update_location():
+    if current_user.role != 'Employee': return jsonify({'status': 'error', 'message': 'Not an employee'}), 403
+    if not current_user.tracking_enabled: return jsonify({'status': 'error', 'message': 'Tracking is disabled by your administrator.'}), 403
+    data = request.get_json()
+    employee, alert_message = current_user, None
+    last_loc = Location.query.filter_by(user_id=employee.id).order_by(Location.timestamp.desc()).first()
+    prev_status = last_loc.status if last_loc else "unknown"
+    new_status = "ungrouped"
+    if employee.group:
+        group = employee.group
+        distance = haversine((group.location_lat, group.location_lon), (data['lat'], data['lon']), unit=Unit.METERS)
+        if distance <= group.warning_radius: new_status = "inside"
+        elif distance <= group.radius: new_status = "warning"
+        else: new_status = "outside"
+
+        if new_status == "warning" and prev_status == "inside":
+            alert_message = "You are nearing your movement limit."
+            db.session.add(Alert(user_id=employee.id, alert_type="Warning", lat=data['lat'], lon=data['lon']))
+        elif new_status == "outside" and prev_status != "outside":
+            alert_message = "You have left your assigned area."
+            db.session.add(Alert(user_id=employee.id, alert_type="Breach", lat=data['lat'], lon=data['lon']))
+        elif new_status == "inside" and prev_status != "inside":
+            alert_message = "You are back within your assigned area."
+            db.session.add(Alert(user_id=employee.id, alert_type="SafeReturn", lat=data['lat'], lon=data['lon']))
+
+    new_location = Location(user_id=employee.id, lat=data['lat'], lon=data['lon'], accuracy=data.get('accuracy'), status=new_status)
+    db.session.add(new_location)
+    db.session.commit()
+    return jsonify({'status': 'success', 'geofence_status': new_status, 'alert_message': alert_message}), 201
+
+@app.route('/api/get_locations')
+@login_required
+def api_get_locations():
+    if current_user.role not in ['Super Admin', 'Admin']: return jsonify({'error': 'Permission denied'}), 403
+    latest_loc_subq = db.session.query(Location.user_id, func.max(Location.timestamp).label('max_ts')).group_by(Location.user_id).subquery()
+    query = db.session.query(Location, User, Group).join(latest_loc_subq, (Location.user_id == latest_loc_subq.c.user_id) & (Location.timestamp == latest_loc_subq.c.max_ts)).join(User, User.id == Location.user_id).outerjoin(Group, User.group_id == Group.id)
+    if current_user.role == 'Admin':
+        employee_ids = [u.id for u in User.query.filter_by(created_by_id=current_user.id).all()]
+        query = query.filter(User.id.in_(employee_ids))
+    results = query.all()
+    locations_data = [{'user_id': user.id, 'name': user.name, 'lat': loc.lat, 'lon': loc.lon, 'status': loc.status, 'timestamp': loc.timestamp.strftime('%Y-%m-%d %H:%M:%S UTC'), 'group_info': {'name': group.name, 'lat': group.location_lat, 'lon': group.location_lon, 'radius': group.radius, 'warning_radius': group.warning_radius} if group else None} for loc, user, group in results]
+    return jsonify(locations_data)
+
+@app.route('/api/get_geofence_data')
+@login_required
+def api_get_geofence_data():
+    if current_user.role != 'Employee' or not current_user.group:
+        return jsonify(None)
+    group = current_user.group
+    return jsonify({'lat': group.location_lat, 'lon': group.location_lon, 'radius': group.radius, 'warning_radius': group.warning_radius})
+
+@app.route('/api/get_new_alerts')
+@login_required
+def api_get_new_alerts():
+    if current_user.role not in ['Super Admin', 'Admin']: return jsonify({'error': 'Permission denied'}), 403
+    query = Alert.query.filter_by(admin_acknowledged=False).order_by(Alert.timestamp.desc())
+    alerts = [{'id': a.id, 'user_name': a.user.name, 'type': a.alert_type, 'timestamp': a.timestamp.strftime('%Y-%m-%d %H:%M:%S'), 'lat': a.lat, 'lon': a.lon} for a in query.all()]
+    return jsonify(alerts)
+
+@app.route('/api/alert/<int:alert_id>/acknowledge', methods=['POST'])
+@login_required
+def acknowledge_alert(alert_id):
+    alert = Alert.query.get_or_404(alert_id)
+    alert.admin_acknowledged = True
+    log_action(current_user, f"Acknowledged alert ID {alert.id} for user {alert.user.name}.")
+    db.session.commit()
+    return jsonify({'status': 'success'})
+
+@app.route('/simulation/start', methods=['POST'])
+@login_required
+def start_simulation():
+    global simulation_thread, simulation_active
+    if not simulation_active:
+        simulation_active = True
+        simulation_thread = threading.Thread(target=mock_movement_simulator)
+        simulation_thread.daemon = True
+        simulation_thread.start()
+        log_action(current_user, "Started live tracking simulation.")
+        db.session.commit()
+        flash("Live mock movement simulation started for the first available employee.", "success")
+    else:
+        flash("Simulation is already running.", "info")
+    return redirect(url_for('dashboard'))
+
+@app.route('/simulation/stop', methods=['POST'])
+@login_required
+def stop_simulation():
+    global simulation_active
+    if simulation_active:
+        simulation_active = False
+        log_action(current_user, "Stopped live tracking simulation.")
+        db.session.commit()
+        flash("Live mock movement simulation stopped.", "success")
+    else:
+        flash("Simulation is not currently running.", "info")
+    return redirect(url_for('dashboard'))
+
+if __name__ == '__main__':
+    app.run(debug=True, host='0.0.0.0', port=5000)
+
+

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Tracking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body { padding: 0; margin: 0; display: flex; flex-direction: column; height: 100vh; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+        #employee-map { flex-grow: 1; width: 100%; background-color: #e0e0e0; }
+        .status-panel { padding: 15px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 1000; }
+        .status-indicator { display: inline-block; width: 15px; height: 15px; border-radius: 50%; margin-right: 10px; vertical-align: middle; }
+        .tracking-active { background-color: #2ecc71; }
+        .tracking-paused { background-color: #e74c3c; }
+        .tracking-offline { background-color: #f39c12; }
+        .sync-status { font-size: 0.8em; color: #7f8c8d; margin-top: 10px; }
+        .custom-notification { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); padding: 10px 20px; border-radius: 5px; color: white; z-index: 2000; display: none; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .notif-warning { background-color: #f39c12; }
+        .notif-breach { background-color: #e74c3c; }
+        .notif-safe { background-color: #2ecc71; }
+    </style>
+</head>
+<body>
+    <div id="notification-bar" class="custom-notification"></div>
+    <div class="status-panel">
+        <div class="header">
+            <h2>Welcome, {{ current_user.name }}</h2>
+            <div>
+                <a href="{{ url_for('profile') }}" class="btn btn-sm btn-secondary">My Profile</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-sm btn-secondary">Logout</a>
+            </div>
+        </div>
+        <div>
+            <span id="tracking-indicator" class="status-indicator tracking-paused"></span>
+            <span id="tracking-status-text">Initializing...</span>
+        </div>
+        <div id="sync-status" class="sync-status">Awaiting connection.</div>
+    </div>
+    <div id="employee-map"></div>
+
+<script>
+    const statusIndicator = document.getElementById('tracking-indicator');
+    const statusText = document.getElementById('tracking-status-text');
+    const syncStatus = document.getElementById('sync-status');
+    const notificationBar = document.getElementById('notification-bar');
+    let locationCache = JSON.parse(localStorage.getItem('locationCache')) || [];
+    let watchId = null;
+
+    const map = L.map('employee-map').setView([22.5726, 88.4339], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+    let employeeMarker, radiusCircle, warningCircle;
+    
+    function showNotification(message, type) {
+        notificationBar.textContent = message;
+        notificationBar.className = `custom-notification notif-${type}`;
+        notificationBar.style.display = 'block';
+        setTimeout(() => { notificationBar.style.display = 'none'; }, 4000);
+    }
+
+    function updateMap(lat, lon) {
+        if (!employeeMarker) {
+            employeeMarker = L.marker([lat, lon]).addTo(map);
+        } else {
+            employeeMarker.setLatLng([lat, lon]);
+        }
+        if (!map.getBounds().contains([lat, lon])) {
+            map.panTo([lat, lon]);
+        }
+    }
+
+    function drawGeofenceCircles(geofence) {
+        if (!geofence) {
+            statusText.textContent = "Tracking active (Not in a group)"; return;
+        };
+        if (radiusCircle) map.removeLayer(radiusCircle);
+        if (warningCircle) map.removeLayer(warningCircle);
+        
+        const center = [geofence.lat, geofence.lon];
+        radiusCircle = L.circle(center, { radius: geofence.radius, color: 'red', fillColor: '#f03', fillOpacity: 0.1 }).addTo(map);
+        warningCircle = L.circle(center, { radius: geofence.warning_radius, color: 'green', fillColor: '#2ecc71', fillOpacity: 0.1 }).addTo(map);
+        map.fitBounds(radiusCircle.getBounds());
+    }
+    
+    function sendLocationData(position) {
+        const { latitude, longitude, accuracy } = position.coords;
+        const data = { lat: latitude, lon: longitude, accuracy: accuracy };
+        
+        updateMap(latitude, longitude);
+        statusIndicator.className = 'status-indicator tracking-active';
+
+        if (navigator.onLine) {
+            fetch("{{ url_for('api_update_location') }}", { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+            .then(response => {
+                if (!response.ok) return response.json().then(err => { throw new Error(err.message) });
+                return response.json();
+            })
+            .then(result => {
+                statusText.textContent = `Tracking Active. Status: ${result.geofence_status}`;
+                syncStatus.textContent = `Last sync: ${new Date().toLocaleTimeString()}`;
+                if (result.alert_message) {
+                    let type = result.geofence_status === 'warning' ? 'warning' : (result.geofence_status === 'outside' ? 'breach' : 'safe');
+                    showNotification(result.alert_message, type);
+                }
+            })
+            .catch(error => {
+                statusText.textContent = `Error: ${error.message}`;
+                statusIndicator.className = 'status-indicator tracking-paused';
+                cacheLocation(data);
+            });
+        } else {
+            statusIndicator.className = 'status-indicator tracking-offline';
+            cacheLocation(data);
+        }
+    }
+
+    function cacheLocation(data) {
+        locationCache.push(data);
+        localStorage.setItem('locationCache', JSON.stringify(locationCache));
+        statusText.textContent = 'Tracking Offline. Data is being saved.';
+        syncStatus.textContent = `Cached points: ${locationCache.length}`;
+    }
+
+    function handleLocationError(error) {
+        statusIndicator.className = 'status-indicator tracking-paused';
+        statusText.textContent = `Error: ${error.message}`;
+        if (watchId) navigator.geolocation.clearWatch(watchId);
+    }
+
+    function syncOfflineData() {
+        if (navigator.onLine && locationCache.length > 0) {
+            syncStatus.textContent = `Syncing ${locationCache.length} offline points...`;
+            const dataToSend = locationCache.shift();
+            fetch("{{ url_for('api_update_location') }}", { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dataToSend)})
+            .then(response => {
+                if(response.ok) {
+                    localStorage.setItem('locationCache', JSON.stringify(locationCache));
+                    if(locationCache.length > 0) syncOfflineData();
+                    else syncStatus.textContent = 'Offline data synced!';
+                } else { locationCache.unshift(dataToSend); }
+            }).catch(error => { locationCache.unshift(dataToSend); });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (confirm("This app requires your location to function. Allow location access 'while using the app' and enable 'background location tracking' if prompted for the best experience. Click OK to continue.")) {
+            if ('geolocation' in navigator) {
+                statusText.textContent = 'Requesting location...';
+                fetch("{{ url_for('api_get_geofence_data') }}").then(res => res.json()).then(drawGeofenceCircles);
+                const options = { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 };
+                watchId = navigator.geolocation.watchPosition(sendLocationData, handleLocationError, options);
+                setInterval(syncOfflineData, 15000);
+            } else {
+                statusText.textContent = 'Geolocation is not supported by your browser.';
+            }
+        } else {
+            statusText.textContent = 'Location permission denied. Tracking cannot start.';
+        }
+    });
+</script>
+</body>
+</html>

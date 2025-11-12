@@ -1,0 +1,51 @@
+
+---
+
+## 🧭 `GUIDANCE.txt`
+
+```text
+GUIDANCE FOR RUNNING EMPLOYEE TRACKER PROTOTYPE
+-------------------------------------------------
+
+1. Install Python (>=3.9 recommended)
+2. Clone or download this project folder.
+3. Open PowerShell or CMD in the project directory.
+
+4. Create a virtual environment:
+     python -m venv venv
+
+5. Activate environment:
+     venv\Scripts\activate
+
+6. Install dependencies:
+     pip install -r requirements.txt
+
+7. Run the Flask app:
+     python app.py
+
+8. Open in your browser:
+     http://127.0.0.1:5000/
+
+-------------------------------------------------
+PROJECT FLOW SUMMARY
+-------------------------------------------------
+• Login or register as Admin
+• Create employees (up to 5)
+• Group them together
+• Send install/invite links
+• Employees use link to sign up
+• Admin sees their dashboard & tracking panel
+• Live mock tracking in Sector V, Kolkata
+
+-------------------------------------------------
+TIP:
+-------------------------------------------------
+If you want to quickly regenerate a text summary of all source files (for review):
+Run this PowerShell command:
+
+Get-ChildItem -Recurse -Include *.py,*.html,*.css,*.js -Exclude *venv*,*__pycache__* |
+ForEach-Object { "===== $($_.FullName) ====="; Get-Content $_ } |
+Set-Content project_summary.txt
+
+This will create/update a project_summary.txt file in your directory.
+-------------------------------------------------

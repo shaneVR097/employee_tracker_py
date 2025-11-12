@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block head_extra %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{% endblock %}
+{% block content %}
+<div id="live-alert-banner" class="alert-banner" style="display: none;"></div>
+
+<div class="header">
+    <h1>{{ current_user.role }} Dashboard</h1>
+    <div class="header-nav">
+        <a href="{{ url_for('profile') }}" class="btn btn-secondary">My Profile</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+    </div>
+</div>
+
+<div class="summary-card-container">
+    <div class="summary-card"><h4>Total Employees</h4><p>{{ summary.total_employees }}</p></div>
+    <div class="summary-card"><h4>Active Employees</h4><p>{{ summary.active_employees }}</p></div>
+    <div class="summary-card"><h4>Total Groups</h4><p>{{ summary.total_groups }}</p></div>
+    <div class="summary-card alert"><h4>Active Alerts</h4><p>{{ summary.active_alerts }}</p></div>
+</div>
+
+<div class="tab-container">
+    <div class="tab-nav">
+        <button class="tab-link active" onclick="openTab(event, 'LiveMap')">Live Map</button>
+        <button class="tab-link" onclick="openTab(event, 'Users')">Manage Users</button>
+        <button class="tab-link" onclick="openTab(event, 'Groups')">Manage Groups</button>
+        <button class="tab-link" onclick="openTab(event, 'Reports')">Reports</button>
+        {% if current_user.role == 'Super Admin' %}<button class="tab-link" onclick="openTab(event, 'Logs')">Action Logs</button>{% endif %}
+    </div>
+
+    <div id="LiveMap" class="tab-content" style="display: block;">
+        {% if current_user.role == 'Super Admin' %}
+        <div class="card">
+            <h2>Live Simulation Controls</h2>
+            <p>This will start a mock movement simulation for the first available employee in a group centered on <strong>Sector V, Kolkata</strong>. Make sure you have at least one employee assigned to a group with this location.</p>
+            <div class="form-actions">
+                <form method="POST" action="{{ url_for('start_simulation') }}" class="inline-form">
+                    <button type="submit" class="btn">Start Simulation</button>
+                </form>
+                <form method="POST" action="{{ url_for('stop_simulation') }}" class="inline-form">
+                    <button type="submit" class="btn btn-danger">Stop Simulation</button>
+                </form>
+            </div>
+             {% if simulation_active %}
+                <p class="simulation-status active">Simulation is currently RUNNING.</p>
+             {% else %}
+                <p class="simulation-status inactive">Simulation is STOPPED.</p>
+             {% endif %}
+        </div>
+        {% endif %}
+        <div class="card"><h2>Employee Live Locations</h2><div id="admin-map"></div></div>
+        <div class="card"><h2>Live Alerts Panel</h2><div id="alerts-panel" class="alert-list"><p>No new alerts.</p></div></div>
+    </div>
+
+    <div id="Users" class="tab-content">
+        <div class="card">
+            <h2>Create New {{ 'Admin' if current_user.role == 'Super Admin' else 'Employee' }}</h2>
+            <form method="POST" action="{{ url_for('create_user') }}" class="user-form">
+                <input type="text" name="name" placeholder="{{ 'Admin' if current_user.role == 'Super Admin' else 'Employee' }} Name" required><input type="email" name="email" placeholder="Email" required><input type="text" name="phone" placeholder="Phone"><input type="text" name="department" placeholder="Department">
+                {% if current_user.role == 'Admin' %}<input type="text" name="emp_id" placeholder="Employee ID" required>{% endif %}
+                <button type="submit" class="btn">Create User</button>
+            </form>
+        </div>
+        <div class="card">
+            <div class="header">
+                <h2>Manage {{ 'Admins & Employees' if current_user.role == 'Super Admin' else 'Employees' }}</h2>
+                <a href="{{ url_for('export_users') }}" class="btn btn-secondary">Export as CSV</a>
+            </div>
+            <form method="GET" action="{{ url_for('dashboard') }}" class="search-form"><input type="text" name="search" placeholder="Search by name..." value="{{ search_term or '' }}"><button type="submit" class="btn">Search</button></form>
+            <div class="user-list">
+                {% for user in managed_users %}
+                <div class="user-item {% if user.is_flagged %}flagged{% endif %}" id="user-{{ user.id }}">
+                    <div class="user-status"><span class="status-icon {{ 'inactive' if user.status == 'Inactive' else 'offline' }}" title="{{ 'Account Inactive' if user.status == 'Inactive' else 'Offline' }}"></span></div>
+                    <div class="user-details">
+                        <strong>{{ user.name }} {% if user.is_flagged %}<span class="flag-label">(FLAGGED)</span>{% endif %}</strong>
+                        {% if user.role == 'Admin' %}
+                        <small>{{ user.email }} | Manages: {{ user.owned_groups|length }} Groups, {{ user.managed_employee_count }} Employees</small>
+                        {% else %}
+                        <small>{{ user.email }} | Group: {{ user.group.name if user.group else 'N/A' }} | Tracking: {{ 'Enabled' if user.tracking_enabled else 'Disabled' }}</small>
+                        {% endif %}
+                    </div>
+                    <div class="user-actions">
+                        {% if user.role == 'Employee' %}
+                        <form method="POST" action="{{ url_for('toggle_tracking', user_id=user.id) }}" class="inline-form"><button type="submit" class="btn btn-sm btn-secondary">{{ 'Disable' if user.tracking_enabled else 'Enable' }} Track</button></form>
+                        <form method="POST" action="{{ url_for('flag_user', user_id=user.id) }}" class="inline-form"><button type="submit" class="btn btn-sm btn-warning">{{ 'Unflag' if user.is_flagged else 'Flag' }}</button></form>
+                        {% endif %}
+                        <a href="{{ url_for('edit_user', user_id=user.id) }}" class="btn btn-sm">Edit</a>
+                        <form method="POST" action="{{ url_for('delete_user', user_id=user.id) }}" class="inline-form" onsubmit="return confirm('Are you sure you want to delete this user?');"><button type="submit" class="btn btn-sm btn-danger">Delete</button></form>
+                    </div>
+                </div>
+                {% else %}<p>No users found.</p>{% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div id="Groups" class="tab-content">
+         <div class="card">
+            <div class="header"><h2>All Groups</h2><a href="{{ url_for('create_group') }}" class="btn">Create New Group</a></div>
+            <div class="group-grid">
+                {% for group in managed_groups %}
+                <div class="group-card"><h3>{{ group.name }}</h3><p><strong>Members:</strong> {{ group.members|length }}</p><p><strong>Owner:</strong> {{ group.owner.name }}</p><a href="{{ url_for('group_detail', group_id=group.id) }}" class="btn btn-sm">View Details</a></div>
+                {% else %}<p>No groups created yet.</p>{% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div id="Reports" class="tab-content">
+        <div class="card"><h2>View Reports</h2><p>Go to the <a href="{{ url_for('reports') }}">full Reports page</a> to filter and export alert data.</p></div>
+    </div>
+
+    <div id="Logs" class="tab-content">
+        <div class="card"><h2>View Action Logs</h2><p>Go to the <a href="{{ url_for('action_logs') }}">full Action Logs page</a> to monitor system activity.</p></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; }
+        tablinks = document.getElementsByClassName("tab-link");
+        for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+        if (tabName === 'LiveMap' && !adminMap) { initAdminMap(); }
+    }
+    
+    let adminMap, employeeMarkers = {}, employeeCircles = {};
+    const statusColors = { 'inside': 'green', 'warning': 'orange', 'outside': 'red', 'ungrouped': 'blue' };
+    
+    function initAdminMap() {
+        adminMap = L.map('admin-map').setView([22.5726, 88.4339], 14); // Sector V, Kolkata
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(adminMap);
+        updateMapMarkers();
+        setInterval(updateMapMarkers, 5000); // Poll faster for live feel
+    }
+
+    function updateMapMarkers() {
+        fetch("{{ url_for('api_get_locations') }}").then(response => response.json()).then(locations => {
+            locations.forEach(emp => {
+                const popupContent = `<b>${emp.name}</b><br>Status: ${emp.status}<br>Updated: ${emp.timestamp}`;
+                const iconColor = statusColors[emp.status] || 'grey';
+                const markerIcon = L.divIcon({ className: 'custom-div-icon', html: `<div style='background-color:${iconColor};' class='marker-pin'></div><span class='marker-label'>${emp.name.charAt(0)}</span>`, iconSize: [30, 42], iconAnchor: [15, 42] });
+                
+                if (employeeMarkers[emp.user_id]) {
+                    employeeMarkers[emp.user_id].setLatLng([emp.lat, emp.lon]).setIcon(markerIcon).setPopupContent(popupContent);
+                } else {
+                    employeeMarkers[emp.user_id] = L.marker([emp.lat, emp.lon], { icon: markerIcon }).addTo(adminMap).bindPopup(popupContent);
+                }
+
+                if (emp.group_info) {
+                    const center = [emp.group_info.lat, emp.group_info.lon];
+                    if (employeeCircles[emp.user_id]) {
+                        employeeCircles[emp.user_id].warning.setLatLng(center).setRadius(emp.group_info.warning_radius);
+                        employeeCircles[emp.user_id].breach.setLatLng(center).setRadius(emp.group_info.radius);
+                    } else {
+                        const warningCircle = L.circle(center, { radius: emp.group_info.warning_radius, color: 'green', fillOpacity: 0.1 });
+                        const breachCircle = L.circle(center, { radius: emp.group_info.radius, color: 'red', fillOpacity: 0.1 });
+                        employeeCircles[emp.user_id] = { warning: warningCircle, breach: breachCircle };
+                        L.layerGroup([warningCircle, breachCircle]).addTo(adminMap);
+                    }
+                }
+            });
+        });
+    }
+
+    function flashMarker(userId) {
+        const marker = employeeMarkers[userId];
+        if (marker && marker.getElement()) {
+            const icon = marker.getElement().querySelector('.marker-pin');
+            if (icon) {
+                icon.classList.add('flash-alert');
+                setTimeout(() => icon.classList.remove('flash-alert'), 3000);
+            }
+        }
+    }
+
+    function fetchNewAlerts() {
+        fetch("{{ url_for('api_get_new_alerts') }}").then(response => response.json()).then(alerts => {
+            const alertsPanel = document.getElementById('alerts-panel');
+            const alertBanner = document.getElementById('live-alert-banner');
+            if (alerts.length > 0) {
+                alertsPanel.innerHTML = '';
+                let newBreach = false;
+                alerts.forEach(alert => {
+                    const user = Object.values(employeeMarkers).find(m => m.options.icon.options.html.includes(alert.user_name.charAt(0)));
+                    if (alert.type !== 'SafeReturn' && !document.querySelector(`.alert-card[data-id='${alert.id}']`)) {
+                        newBreach = true;
+                        alertBanner.textContent = `ALERT: ${alert.user_name} - ${alert.type} at ${alert.timestamp}`;
+                        if (user) flashMarker(user._leaflet_id);
+                    }
+                    const alertCard = document.createElement('div');
+                    alertCard.className = `alert-card alert-${alert.type.toLowerCase()}`;
+                    alertCard.dataset.id = alert.id;
+                    alertCard.innerHTML = `<strong>${alert.type}</strong> - ${alert.user_name}<small>${alert.timestamp}</small><button class="btn btn-sm" onclick="acknowledgeAlert(${alert.id}, this)">Dismiss</button>`;
+                    alertsPanel.appendChild(alertCard);
+                });
+                if (newBreach) alertBanner.style.display = 'block';
+            } else {
+                alertsPanel.innerHTML = '<p>No new alerts.</p>';
+                alertBanner.style.display = 'none';
+            }
+        });
+    }
+
+    function acknowledgeAlert(alertId, element) {
+        fetch(`/api/alert/${alertId}/acknowledge`, { method: 'POST' }).then(response => { if(response.ok) element.parentElement.remove(); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelector('.tab-link').click();
+        fetchNewAlerts();
+        setInterval(fetchNewAlerts, 7000);
+    });
+</script>
+{% endblock %}

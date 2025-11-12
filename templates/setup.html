@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Account Setup{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>First-Time Account Setup</h1>
+    <p>Please set up your account details to continue.</p>
+    <form method="POST" action="{{ url_for('setup') }}">
+        <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" name="name" value="{{ current_user.name }}" required>
+        </div>
+        <div class="form-group">
+            <label for="password">New Password</label>
+            <input type="password" name="password" required>
+            <small class="password-rules">Must be 8+ chars with uppercase, lowercase, number, and special character.</small>
+        </div>
+        <button type="submit" class="btn">Save and Continue</button>
+    </form>
+</div>
+{% endblock %}
